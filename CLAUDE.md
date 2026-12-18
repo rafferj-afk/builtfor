@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-BUILTFOR is a sport-matching app. The entire app lives in a single file: `builtfor.html`. There is no build step. Deploy by pushing to GitHub — Netlify autodeploys from `main`.
+BUILTFOR is a live body-to-sport explorer app (V2). The entire app lives in a single file: `index.html`. There is no build step. Deploy by pushing to GitHub — GitHub Pages serves `builtfor.fit` from `main`.
 
-Primary file: `builtfor.html`
+Primary file: `index.html`
 Reference database: `sport_profile_database_v1_5.xlsx`
 
 ---

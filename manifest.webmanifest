@@ -1,12 +1,12 @@
 {
   "name": "BUILTFOR",
   "short_name": "BUILTFOR",
-  "description": "Find what your body is built for. Compare your measurements against elite athletes across 75 sports.",
+  "description": "Drag your height and weight to compare your frame against 158 elite athlete profiles across 75 sports.",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#f5f4ef",
+  "theme_color": "#f5f4ef",
   "icons": [
     {
       "src": "./icons/icon-192.png",
