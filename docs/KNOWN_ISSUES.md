@@ -1,24 +1,19 @@
 # Known Issues & Technical Debt
 
-## Spreadsheet Out of Date
-The spreadsheet's User Input / Scoring / Best Overall sheets still implement v1.0 quiz (19 questions, 8 abilities). Profiles and Sources sheets are authoritative. Fix path: rewrite User Input sheet with 11-question structure. Not blocking if you only edit sport data and let the app be the canonical scoring engine.
+## Spreadsheet Legacy Sheets
+The workbook's `User Input`, `Scoring`, `Built For`, `You'd Enjoy`, and `Best Overall` sheets still mirror the original v1.0 spreadsheet prototype. Only `Profiles` and `Sources` are authoritative — `index.html` (`scoreSportV2` v3) is the canonical scoring engine.
 
-## Dead Code
-`selectScale()` JS function and `.scale-*` CSS classes unused since v0.4 (no question type uses scale-chip selectors). ~30 lines total. Harmless, slightly bloated.
+## Sport Data Confidence Notes
+All 171 profiles now carry an explicit `meta.evidenceTier` (`meta` / `pooled` / `cohort` / `emerging`) and `meta.bfMethod`, surfaced transparently in `openDetail()`:
+- **Emerging / sparse literature (`emerging`, `τ = 1.12`):** Arm wrestling, Pickleball, Drone Racing (FPV), Parkour / Freerunning, Calisthenics, Darts, Lawn bowls, Sport shooting, Karting, and a handful of remaining male-derived female profiles (`SP14F`, `SP16F`, `SP17F`, `SP23F`–`SP28bF`, `SP45F`–`SP49F`, `SP58BF`–`SP61F`, `SP71F`–`SP75F`).
+- Wider variance inflation (`τ = 1.12`) prevents sparse cohorts from producing artificial z-score cliffs.
 
-## Sport Data Confidence Issues
-- **Arm wrestling** — thin peer-reviewed data; synthesised from biomechanics and combat-sport adjacencies. Lower confidence.
-- **Pickleball** — emerging sport; limited elite anthropometric studies.
-- **Ladies Gaelic football** — thinner data than men's code or camogie.
-- **Female winter team sports** — some gaps remain.
-
-## Things Flagged for Cleanup (Not Blocking)
-- Elite comparison lines are static (don't personalise to user measurements). Static is safer than dynamic.
-- Tier thresholds (Bronze < 60, Silver 60–74, etc.) are uncalibrated. May need tuning on real user data.
+## Non-Blocking Product Notes
+- `ELITE_COMPARISONS` copy is static one-liners per profile (updated in Phases 1–4 to match current Cochrane-pooled norms).
+- `S39` and `S100` have no direct external URL (`url: ""`) because they are secondary synthesis citations.
 
 ## Critical Lessons Learned (Don't Repeat)
-- **Always test in a real browser** before declaring something fixed. Static checks miss runtime errors.
-- **Avoid regex edits on HTML** — use full `string.replace()` instead. Regex patterns can leave orphan code.
-- **Don't use `re.sub()` with JSON** — backslashes in JSON (`\u`) crash regex substitution. Use plain string replace.
-- **Set `display: block` on spans** that should render as boxes (height/width ignored on inline).
-- **Test on real phone**, not just dev tools. Mobile emulation misses real device issues.
+- **Always test in a real browser** (including `390×844` mobile & Light/Dark mode) before shipping — static tests miss CSS overflow and rendering defects.
+- **NEVER use `re.sub()` with JSON strings on `index.html`** — `\u` escapes in JSON crash regex substitution. Always use explicit string-index slicing (as in `export_sports.py`) or `edit_file`.
+- **Keep `sport_profile_database_v1_5.xlsx` and `index.html` in sync** — every `SPORTS_DATA` ID must exist 1:1 in `REGIONAL_SCORES` and `ELITE_COMPARISONS`, and every cited `S`-code must exist in `SOURCES_MAP` with a valid `http(s)` or empty URL.
+- **Bump `CACHE` in `sw.js`** whenever shipping changes to `index.html` so PWA/mobile users pick up the latest bundle.

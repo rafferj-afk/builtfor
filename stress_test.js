@@ -51,6 +51,8 @@ globalThis.__V2__ = {
   ELITE_COMPARISONS,
   SOURCES_MAP,
   IRELAND_PLAYBOOKS,
+  EVIDENCE_LABELS,
+  BF_METHOD_LABELS,
   rankSportsV2,
   pickWildcard,
   getEffectiveMetrics,
@@ -106,8 +108,8 @@ check('No legacy contact="Low" or SP02F "NBA mean" defects', () => {
   assert(!sp02f.position.includes('NBA mean'), `SP02F still says: ${sp02f.position}`);
 });
 
-check('All cited S-codes exist in SOURCES_MAP (124 verified sources, valid URLs)', () => {
-  assert.strictEqual(Object.keys(V2.SOURCES_MAP).length, 124);
+check('All cited S-codes exist in SOURCES_MAP (130 verified sources, valid URLs)', () => {
+  assert.strictEqual(Object.keys(V2.SOURCES_MAP).length, 130);
   for (const [k, v] of Object.entries(V2.SOURCES_MAP)) {
     if (v.url) assert(/^https?:\/\//.test(v.url), `Invalid URL on ${k}: ${v.url}`);
   }
@@ -121,10 +123,13 @@ check('All cited S-codes exist in SOURCES_MAP (124 verified sources, valid URLs)
   assert.strictEqual(missing.length, 0, `Missing sources: ${missing.join(', ')}`);
 });
 
-check('All 30 Ireland Starter Playbooks map to valid sports with verified https URLs & Google Maps for all 77 sports', () => {
+check('All 36 Ireland Starter Playbooks map to valid sports with verified https URLs & Google Maps for all 77 sports', () => {
   const sportNames = new Set(V2.SPORTS_DATA.map(s => s.sport));
   const keys = Object.keys(V2.IRELAND_PLAYBOOKS);
-  assert.strictEqual(keys.length, 30, `Expected 30 Ireland playbooks, got ${keys.length}`);
+  assert.strictEqual(keys.length, 36, `Expected 36 Ireland playbooks, got ${keys.length}`);
+  for (const added of ['Rugby sevens', 'Equestrian', 'Horse racing', 'CrossFit', 'Field hockey', 'Volleyball']) {
+    assert(V2.IRELAND_PLAYBOOKS[added], `Missing Phase 4 Ireland playbook: ${added}`);
+  }
   const reqFields = ['mapsQuery', 'entryType', 'soloFriendly', 'typicalCost', 'firstHour', 'insiderTip', 'dayOneKit', 'starterKit', 'primerUrl'];
   for (const k of keys) {
     assert(sportNames.has(k), `Playbook sport "${k}" not found in SPORTS_DATA`);
@@ -144,6 +149,20 @@ check('All 30 Ireland Starter Playbooks map to valid sports with verified https 
   for (const s of V2.SPORTS_DATA) {
     const mUrl = V2.getGoogleMapsUrl(s);
     assert(mUrl.startsWith('https://www.google.com/maps/search/'), `Invalid Maps URL for ${s.sport}: ${mUrl}`);
+  }
+});
+
+check('Phase 4: 5 upgraded female cohorts use primary peer-reviewed S-codes & valid evidence provenance labels', () => {
+  for (const id of ['SP19F', 'SP21F', 'SP22F', 'SP55F', 'SP68F']) {
+    const s = V2.SPORTS_DATA.find(x => x.id === id);
+    assert(s, `Missing ${id}`);
+    assert(!/derived from/i.test(s.sources || ''), `${id} still marked derived: ${s.sources}`);
+    assert(/^S\d+/.test(s.sources || ''), `${id} missing S-code citation: ${s.sources}`);
+    assert(s.meta.evidenceTier !== 'emerging', `${id} should be cohort/pooled, got ${s.meta.evidenceTier}`);
+  }
+  for (const s of V2.SPORTS_DATA) {
+    assert(V2.EVIDENCE_LABELS[s.meta.evidenceTier], `Missing EVIDENCE_LABELS for ${s.id}: ${s.meta.evidenceTier}`);
+    assert(V2.BF_METHOD_LABELS[s.meta.bfMethod], `Missing BF_METHOD_LABELS for ${s.id}: ${s.meta.bfMethod}`);
   }
 });
 

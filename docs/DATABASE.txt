@@ -1,47 +1,33 @@
+# Database Schema Reference (v1.5 + Phase 1–4)
 
----
+Source of truth: `sport_profile_database_v1_5.xlsx` (`Profiles` and `Sources` sheets), exported into `index.html` via `python3 export_sports.py`.
 
-### 3. **DATABASE\_SCHEMA.md**
+Currently: **171 profiles (93 M, 78 F) across 77 sports**, **130 verified sources (`S01`–`S130`)**, and **36 Ireland Starter Playbooks**.
 
-Copy-paste this from your handover:
+## Profiles Sheet Column Layout (Cols A–AK)
 
-```markdown
-# Database Schema Reference
+| Col | Index (0-based) | Field | Notes |
+|-----|-----------------|-------|-------|
+| A | 0 | Sport ID | e.g. `SP01`, `SP01b` (position), `SP01F` (female), `SP01Fb` |
+| B | 1 | Sport | Canonical sport name (must match `IRELAND_PLAYBOOKS` keys) |
+| C | 2 | Position / Discipline | Split into separate rows when positional morphology differs materially |
+| D | 3 | Category | `Team field`, `Team field contact`, `Individual racquet`, `Combat striking`, etc. |
+| E–L | 4–11 | Physical norms | Height mean/SD (cm), Weight mean/SD (kg), BMI, Body fat %, Wingspan ratio, Sitting-height ratio |
+| M–U | 12–20 | Demand profile (1–10) | Aerobic, anaerobic, max strength, power, speed, endurance, flexibility, coordination, reaction |
+| V–AB | 21–27 | Categorical attributes | Team size, Contact (`None`/`Light`/`Medium`/`Heavy` — never `Low`), Environment, Water-based, Equipment cost, Entry age, Injury risk |
+| AC–AD | 28–29 | Ireland market | Accessibility (1–10), Local clubs prevalent (`Yes`/`Some`/`Growing`/`No`) |
+| AE | 30 | Primary Source IDs | Comma-separated codes matching `Sources` sheet (e.g. `S108, S109`) |
+| AF | 31 | Notes | Cohort sample size, pooling details, positional context |
+| AG | 32 | Sex (`M` / `F`) | Hard filter; female-only sports MUST be tagged `F` |
+| AH | 33 | Weight class (`Yes` / `No`) | Exported to `meta.weightClass` (boolean); exempts pooled weight-class sports from `sdSpreadPenalty` |
+| AI | 34 | Wingspan dir (`+1` / `0` / `-1`) | Exported to `meta.wingspanDir`; `+1` rewards reach, `-1` rewards short levers |
+| AJ | 35 | Evidence tier | Exported to `meta.evidenceTier` (`meta` / `pooled` / `cohort` / `emerging`) |
+| AK | 36 | BF method | Exported to `meta.bfMethod` (`dxa` / `4c` / `bia` / `skf` / `est`) |
 
-## Profiles Sheet Column Layout
+## Adding or Updating a Sport Profile
 
-| Col | Field | Notes |
-|-----|-------|-------|
-| A | Sport ID | e.g. SP01, SP01b (positional variant), SP01F (female), SP01Fb |
-| B | Sport | Common name |
-| C | Position / Discipline | If position differences are dramatic, split into multiple rows |
-| D | Category | Team field, Individual racquet, Combat striking, etc. |
-| E–L | Height, Weight, BMI, BF%, wingspan/height ratio, sitting-height ratio (mean and SD) |
-| M–U | Demand profile (1–10): aerobic, anaerobic, max strength, power, speed, endurance, flexibility, coordination, reaction |
-| V–AB | Categorical: team size, contact level, environment, water-based, equipment cost, entry age, injury risk |
-| AC–AD | Ireland accessibility (1–10), local clubs prevalent |
-| AE | Primary Source IDs (comma-separated, e.g. "S01, S02") |
-| AF | Notes (caveats, position differences, sample-specific context) |
-| AG | Sex (M / F) — hard filter; female-only sports MUST be tagged F |
-
-## Adding a New Sport
-
-1. Find peer-reviewed anthropometric studies (Google Scholar: `"anthropometric profile" elite [sport]`)
-2. Add study to Sources sheet with next available Source ID
-3. Add row to Profiles matching the schema above
-4. **Set Sex column correctly** (M or F — critical for filtering)
-5. Re-export to JSON and inline into app HTML
-6. Add hand-written entry to `ELITE_COMPARISONS` in the app
-
-## Elite Comparisons Format
-
-One sentence, two at most. Specific to body distinctiveness. Use famous-name references when unambiguous.
-
-Example:
-> "Elite male high jumpers are 192 cm / 76 kg — highest height-to-weight ratio in athletics. Long, light, springy. The body type Dick Fosbury made famous."
-
-## Export Pipeline (Spreadsheet → App)
-
-[Copy the Python script from § 3 of your handover]
-
-**CRITICAL:** Use `string.replace(old, new)` not `re.sub()` for JSON replacement — `re.sub` treats `\u` as regex escapes and crashes.
+1. Verify peer-reviewed anthropometric literature (PubMed / Europe PMC / OpenAlex) and add citations to `Sources` (`S131+`) and `SOURCES_MAP` in `index.html`.
+2. Add or edit the row in `Profiles`, ensuring columns `A`–`AK` are populated (`Contact` never `'Low'`, `Sex` set to `'M'` or `'F'`).
+3. Run `python3 export_sports.py` to regenerate `const SPORTS_DATA = [...]` in `index.html` using explicit index slicing (NEVER `re.sub()`).
+4. Add matching entries to `REGIONAL_SCORES` and `ELITE_COMPARISONS` in `index.html` (1:1 key parity with `SPORTS_DATA`).
+5. Update static counts in `index.html` if total profiles/sports/sources/playbooks changed, bump `CACHE` in `sw.js`, and verify with `node stress_test.js` + live browser check.
