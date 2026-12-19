@@ -1,4 +1,4 @@
-const CACHE = 'builtfor-v3';
+const CACHE = 'builtfor-v4';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './privacy.html', './vendor/html2canvas.min.js',

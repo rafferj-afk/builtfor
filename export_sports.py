@@ -87,6 +87,12 @@ for r in rows:
         'sources': to_str(r[30]),
         'notes':   to_str(r[31]),
         'sex':     to_str(r[32]),
+        'meta': {
+            'weightClass':  (to_str(r[33]) == 'Yes') if len(r) > 33 else False,
+            'wingspanDir':  to_int(r[34]) if len(r) > 34 and to_int(r[34]) is not None else 0,
+            'evidenceTier': (to_str(r[35]) or 'cohort') if len(r) > 35 else 'cohort',
+            'bfMethod':     (to_str(r[36]) or 'est') if len(r) > 36 else 'est',
+        },
     }
     sports.append(sport)
 

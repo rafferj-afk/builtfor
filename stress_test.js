@@ -80,17 +80,23 @@ function check(name, fn) {
 }
 
 console.log('\n=== 1. DATA & PLAYBOOK INTEGRITY CHECKS ===');
-check('158 sport profiles loaded (89 M, 69 F)', () => {
-  assert.strictEqual(V2.SPORTS_DATA.length, 158);
-  assert.strictEqual(V2.SPORTS_DATA.filter(s => s.sex === 'M').length, 89);
-  assert.strictEqual(V2.SPORTS_DATA.filter(s => s.sex === 'F').length, 69);
+check('171 sport profiles loaded (93 M, 78 F) across 77 sports & SP58 removed', () => {
+  assert.strictEqual(V2.SPORTS_DATA.length, 171);
+  assert.strictEqual(V2.SPORTS_DATA.filter(s => s.sex === 'M').length, 93);
+  assert.strictEqual(V2.SPORTS_DATA.filter(s => s.sex === 'F').length, 78);
+  assert.strictEqual(new Set(V2.SPORTS_DATA.map(s => s.sport)).size, 77);
+  assert(!V2.SPORTS_DATA.some(s => s.id === 'SP58'), 'Duplicate SP58 still present in SPORTS_DATA');
+  assert(!V2.REGIONAL_SCORES['SP58'], 'Duplicate SP58 still present in REGIONAL_SCORES');
+  assert(!V2.ELITE_COMPARISONS['SP58'], 'Duplicate SP58 still present in ELITE_COMPARISONS');
 });
 
-check('Every profile has REGIONAL_SCORES and ELITE_COMPARISONS', () => {
+check('Every profile has REGIONAL_SCORES, ELITE_COMPARISONS, and v3 meta fields', () => {
   const missReg = V2.SPORTS_DATA.filter(s => !V2.REGIONAL_SCORES[s.id]);
   const missEl  = V2.SPORTS_DATA.filter(s => !V2.ELITE_COMPARISONS[s.id]);
+  const badMeta = V2.SPORTS_DATA.filter(s => !s.meta || typeof s.meta.weightClass !== 'boolean' || ![-1, 0, 1].includes(s.meta.wingspanDir) || !s.meta.evidenceTier || !s.meta.bfMethod);
   assert.strictEqual(missReg.length, 0, `Missing regional: ${missReg.map(s => s.id).join(', ')}`);
   assert.strictEqual(missEl.length, 0, `Missing elite: ${missEl.map(s => s.id).join(', ')}`);
+  assert.strictEqual(badMeta.length, 0, `Invalid meta: ${badMeta.map(s => s.id).join(', ')}`);
 });
 
 check('No legacy contact="Low" or SP02F "NBA mean" defects', () => {
@@ -100,7 +106,11 @@ check('No legacy contact="Low" or SP02F "NBA mean" defects', () => {
   assert(!sp02f.position.includes('NBA mean'), `SP02F still says: ${sp02f.position}`);
 });
 
-check('All cited S-codes exist in SOURCES_MAP', () => {
+check('All cited S-codes exist in SOURCES_MAP (124 verified sources, valid URLs)', () => {
+  assert.strictEqual(Object.keys(V2.SOURCES_MAP).length, 124);
+  for (const [k, v] of Object.entries(V2.SOURCES_MAP)) {
+    if (v.url) assert(/^https?:\/\//.test(v.url), `Invalid URL on ${k}: ${v.url}`);
+  }
   const missing = [];
   for (const s of V2.SPORTS_DATA) {
     if (!s.sources) continue;
@@ -111,7 +121,7 @@ check('All cited S-codes exist in SOURCES_MAP', () => {
   assert.strictEqual(missing.length, 0, `Missing sources: ${missing.join(', ')}`);
 });
 
-check('All 30 Ireland Starter Playbooks map to valid sports with verified https URLs & Google Maps for all 75 sports', () => {
+check('All 30 Ireland Starter Playbooks map to valid sports with verified https URLs & Google Maps for all 77 sports', () => {
   const sportNames = new Set(V2.SPORTS_DATA.map(s => s.sport));
   const keys = Object.keys(V2.IRELAND_PLAYBOOKS);
   assert.strictEqual(keys.length, 30, `Expected 30 Ireland playbooks, got ${keys.length}`);
@@ -130,7 +140,7 @@ check('All 30 Ireland Starter Playbooks map to valid sports with verified https 
   assert.strictEqual(V2.IRELAND_PLAYBOOKS['Hyrox'].primerUrl, 'https://hyrox.com/the-fitness-race/');
   assert.strictEqual(V2.IRELAND_PLAYBOOKS['Hyrox'].clubFinderUrl, 'https://hyrox.com/find-my-race/');
   assert.strictEqual(V2.IRELAND_PLAYBOOKS['Distance running'].clubFinderUrl, 'https://www.parkrun.ie/events/');
-  // Confirm every single one of all 158 profiles gets a valid Google Maps link
+  // Confirm every single one of all 171 profiles gets a valid Google Maps link
   for (const s of V2.SPORTS_DATA) {
     const mUrl = V2.getGoogleMapsUrl(s);
     assert(mUrl.startsWith('https://www.google.com/maps/search/'), `Invalid Maps URL for ${s.sport}: ${mUrl}`);
@@ -212,11 +222,95 @@ check('Wildcard is always distinct from #1 and preserves obscure/non-mainstream 
   }
 });
 
-check('Longer wingspan boosts Basketball relative to shorter wingspan', () => {
-  const base = { sex: 'M', height: 194, weight: 94, build: 'athletic', weightMode: 'current', hook: 'all', region: 'global' };
-  const shortRes = V2.rankSportsV2({ ...base, wingspan: 'shorter' });
-  const longRes  = V2.rankSportsV2({ ...base, wingspan: 'much_longer' });
-  assert(longRes.find(r => r.sport.id === 'SP02').score > shortRes.find(r => r.sport.id === 'SP02').score);
+check('Directional wingspan: +1 boosts Basketball (long>short), -1 boosts Powerlifting (short>long)', () => {
+  const bBase = { sex: 'M', height: 194, weight: 94, build: 'lean', weightMode: 'current', hook: 'all', region: 'global' };
+  const bShort = V2.rankSportsV2({ ...bBase, wingspan: 'shorter' }).find(r => r.sport.id === 'SP02');
+  const bLong  = V2.rankSportsV2({ ...bBase, wingspan: 'much_longer' }).find(r => r.sport.id === 'SP02');
+  assert(bLong.score > bShort.score, `Expected Basketball long (${bLong.score}) > short (${bShort.score})`);
+
+  const pBase = { sex: 'M', height: 174, weight: 90, build: 'lean', weightMode: 'current', hook: 'all', region: 'global' };
+  const pShort = V2.rankSportsV2({ ...pBase, wingspan: 'shorter' }).find(r => r.sport.id === 'SP23');
+  const pLong  = V2.rankSportsV2({ ...pBase, wingspan: 'much_longer' }).find(r => r.sport.id === 'SP23');
+  assert(pShort.score > pLong.score, `Expected Powerlifting short (${pShort.score}) > long (${pLong.score})`);
+});
+
+check('Judo (weightClass=true) is exempt from sdSpreadPenalty and scores strongly for matched build', () => {
+  const judoM = V2.SPORTS_DATA.find(s => s.id === 'SP15');
+  const judoF = V2.SPORTS_DATA.find(s => s.id === 'SP15F');
+  assert.strictEqual(judoM.meta.weightClass, true);
+  assert.strictEqual(judoF.meta.weightClass, true);
+  const resM = V2.rankSportsV2({ sex: 'M', height: 176, weight: 80, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  const scoreM = resM.find(r => r.sport.id === 'SP15').score;
+  assert(scoreM >= 90, `Expected Judo M >= 90 without sdSpreadPenalty, got ${scoreM}`);
+  const resF = V2.rankSportsV2({ sex: 'F', height: 165, weight: 65, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  const scoreF = resF.find(r => r.sport.id === 'SP15F').score;
+  assert(scoreF >= 90, `Expected Judo F >= 90 without sdSpreadPenalty, got ${scoreF}`);
+});
+
+check('Women\'s Rugby Forwards (SP06F) vs Backs (SP06Fb) separate cleanly by morphology', () => {
+  const fwdUser = V2.rankSportsV2({ sex: 'F', height: 172, weight: 85, build: 'average', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  const fFwd = fwdUser.find(r => r.sport.id === 'SP06F').score;
+  const fBck = fwdUser.find(r => r.sport.id === 'SP06Fb').score;
+  assert(fFwd > fBck + 10, `Expected 85kg female to favour Forwards (${fFwd}) over Backs (${fBck})`);
+
+  const bckUser = V2.rankSportsV2({ sex: 'F', height: 167, weight: 72, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  const bFwd = bckUser.find(r => r.sport.id === 'SP06F').score;
+  const bBck = bckUser.find(r => r.sport.id === 'SP06Fb').score;
+  assert(bBck >= bFwd + 5, `Expected 72kg lean female to favour Backs (${bBck}) over Forwards (${bFwd})`);
+  assert.strictEqual(bckUser[0].sport.id, 'SP06Fb', `Expected SP06Fb #1 for 167/72 lean F, got ${bckUser[0].sport.id}`);
+});
+
+check('FFMI cleanly separates lean 100kg male from extra-BF 100kg male at identical height/weight', () => {
+  const leanRes  = V2.rankSportsV2({ sex: 'M', height: 180, weight: 100, build: 'lean',  weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  const extraRes = V2.rankSportsV2({ sex: 'M', height: 180, weight: 100, build: 'extra', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  for (const [id, minGap] of [['SP06', 12], ['SP06b', 8], ['SP23', 10], ['SP63', 10]]) {
+    const lScore = leanRes.find(r => r.sport.id === id).score;
+    const eScore = extraRes.find(r => r.sport.id === id).score;
+    assert(lScore - eScore >= minGap, `Expected >=${minGap}pt FFMI separation on ${id}, got lean=${lScore} vs extra=${eScore}`);
+  }
+});
+
+check('HYROX mass decoupling: rewards leanness strongly while tolerating wider body mass', () => {
+  const leanLight = V2.rankSportsV2({ sex: 'M', height: 177, weight: 70, build: 'lean',  weightMode: 'current', hook: 'all', region: 'ie_uk' }).find(r => r.sport.id === 'SP62').score;
+  const leanHeavy = V2.rankSportsV2({ sex: 'M', height: 177, weight: 86, build: 'lean',  weightMode: 'current', hook: 'all', region: 'ie_uk' }).find(r => r.sport.id === 'SP62').score;
+  const extraMean = V2.rankSportsV2({ sex: 'M', height: 177, weight: 77, build: 'extra', weightMode: 'current', hook: 'all', region: 'ie_uk' }).find(r => r.sport.id === 'SP62').score;
+  assert(leanLight >= 82 && leanHeavy >= 82, `Expected both lean 70kg (${leanLight}) and lean 86kg (${leanHeavy}) >= 82 on HYROX`);
+  assert(leanLight > extraMean + 10, `Expected lean 70kg (${leanLight}) >> extra-BF mean 77kg (${extraMean}) on HYROX`);
+});
+
+check('All 14 new Irish profiles exist and surface strongly for matching Irish builds', () => {
+  const newIds = ['SP06Fb','SP77F','SP08b','SP08Fb','SP13c','SP32F','SP67F','SP01Fb','SP02Fb','SP03b','SP03Fb','SP76','SP76b','SP76F'];
+  for (const id of newIds) {
+    assert(V2.SPORTS_DATA.some(s => s.id === id), `Missing new profile ${id}`);
+  }
+  const lwRower = V2.rankSportsV2({ sex: 'M', height: 181, weight: 72, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  assert.strictEqual(lwRower[0].sport.id, 'SP08b', `Expected SP08b #1 for 181/72 lean M, got ${lwRower[0].sport.id}`);
+  assert(lwRower.find(r => r.sport.id === 'SP13c').score >= 85, `SP13c score too low for 181/72 lean M`);
+
+  const welterBoxer = V2.rankSportsV2({ sex: 'M', height: 177, weight: 73, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  assert(welterBoxer.find(r => r.sport.id === 'SP13c').score >= 92, `SP13c score too low for 177/73 lean M`);
+
+  const lgfaF = V2.rankSportsV2({ sex: 'F', height: 169, weight: 69, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  assert.strictEqual(lgfaF[0].sport.id, 'SP38', `Expected LGFA SP38 #1 for 169/69 lean F, got ${lgfaF[0].sport.id}`);
+
+  const jockeyM = V2.rankSportsV2({ sex: 'M', height: 165, weight: 55, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  assert(jockeyM.find(r => r.sport.id === 'SP76').score >= 88, `SP76 Flat Jockey score too low`);
+  const nhJockey = V2.rankSportsV2({ sex: 'M', height: 174, weight: 65, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  assert(nhJockey.find(r => r.sport.id === 'SP76b').score >= 88, `SP76b NH Jockey score too low`);
+  const jockeyF = V2.rankSportsV2({ sex: 'F', height: 158, weight: 52, build: 'average', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  assert(jockeyF.find(r => r.sport.id === 'SP76F').score >= 86, `SP76F Female Jockey score too low`);
+
+  const fSevens = V2.rankSportsV2({ sex: 'F', height: 169, weight: 66, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  assert(fSevens.find(r => r.sport.id === 'SP77F').score >= 90, `SP77F Rugby Sevens F score too low`);
+  assert(fSevens.find(r => r.sport.id === 'SP32F').score >= 88, `SP32F Sailing ILCA 6 F score too low`);
+
+  const fEquestAll   = V2.rankSportsV2({ sex: 'F', height: 164, weight: 63, build: 'average', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  const fEquestSkill = V2.rankSportsV2({ sex: 'F', height: 164, weight: 63, build: 'average', weightMode: 'current', hook: 'skill', region: 'ie_uk' });
+  assert(fEquestAll.find(r => r.sport.id === 'SP67F').score >= 75, `SP67F Equestrian F (all) score too low`);
+  assert(fEquestSkill.find(r => r.sport.id === 'SP67F').score >= 90, `SP67F Equestrian F (skill) score too low`);
+
+  const fGk = V2.rankSportsV2({ sex: 'F', height: 172, weight: 65, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  assert(fGk.find(r => r.sport.id === 'SP01Fb').score >= 90, `SP01Fb Female GK score too low`);
 });
 
 console.log('\n=== 3. PERSONA SPOT-CHECK (IRELAND EDITION) ===');
