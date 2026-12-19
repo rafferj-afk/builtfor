@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All 77 Sports — Elite Anthropometric Profiles &amp; Ireland Guides | BUILTFOR</title>
+  <meta name="description" content="Browse elite athlete height, weight, body fat, FFMI, peer-reviewed citations, and Ireland starter guides across all 77 sports in BUILTFOR.">
+  <link rel="canonical" href="https://builtfor.fit/sports/">
+  <script>(function(){try{var s=localStorage.getItem('builtfor_theme');document.documentElement.dataset.theme=s==='dark'?'dark':'light';}catch(e){}})();</script>
+  <style>
+@font-face{font-family:'Anton';src:url('../fonts/anton.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url('../fonts/archivo.woff2') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('../fonts/jetbrains-mono.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root, [data-theme="dark"] {
+  --bg: #0d1117; --surface: #141c24; --card: #141c24; --text: #f0f4f8; --text-dim: #9ab0c4;
+  --text-dimmer: #6b8094; --accent: #1ee3a4; --accent-soft: rgba(30,227,164,0.12);
+  --accent-line: rgba(30,227,164,0.35); --coral: #ff7a45; --border: #243242;
+}
+[data-theme="light"] {
+  --bg: #f5f4ef; --surface: #ebeae2; --card: #ffffff; --text: #111315; --text-dim: #49545e;
+  --text-dimmer: #68737d; --accent: #0e8a5f; --accent-soft: rgba(14,138,95,0.10);
+  --accent-line: rgba(14,138,95,0.32); --coral: #d94c1f; --border: #dedcd4;
+}
+html, body {
+  background: var(--bg); color: var(--text); font-family: 'Archivo', system-ui, sans-serif;
+  font-size: 15px; line-height: 1.65; min-height: 100vh;
+}
+.container { max-width: 920px; margin: 0 auto; padding: 36px 20px 72px; }
+.container.narrow { max-width: 760px; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
+.back-link { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; letter-spacing: 0.05em; }
+.back-link:hover { text-decoration: underline; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+.nav-links a { color: var(--text-dim); text-decoration: none; }
+.nav-links a:hover { color: var(--accent); }
+.eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+h1 { font-family: 'Anton', sans-serif; font-size: clamp(32px, 6vw, 46px); letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.0; margin-bottom: 10px; }
+.lead { font-size: 15.5px; color: var(--text-dim); margin-bottom: 26px; max-width: 68ch; }
+.lead strong { color: var(--text); }
+.sec { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+.sec.accent-top { border-top: 3px solid var(--accent); }
+h2 { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+h3 { font-family: 'Anton', sans-serif; font-size: 20px; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 6px; }
+p, li { color: var(--text-dim); font-size: 14.5px; }
+p strong, li strong { color: var(--text); }
+p + p { margin-top: 10px; }
+ul { padding-left: 18px; margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--text-dim); text-transform: uppercase; }
+.badge.hi { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 14px; }
+.stat-k { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-dimmer); text-transform: uppercase; letter-spacing: 0.07em; }
+.stat-v { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: var(--text); margin-top: 3px; }
+.cta { display: inline-block; background: var(--accent); color: #0b1116; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; padding: 11px 16px; border-radius: 10px; text-decoration: none; text-transform: uppercase; }
+[data-theme="light"] .cta { color: #ffffff; }
+.cta:hover { opacity: 0.92; text-decoration: none; }
+.cta.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 10px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dimmer); white-space: nowrap; }
+td { color: var(--text-dim); }
+td strong { color: var(--text); }
+.search-input { width: 100%; max-width: 340px; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; color: var(--text); font-family: 'Archivo', sans-serif; font-size: 14px; padding: 9px 12px; margin-bottom: 10px; outline: none; }
+.search-input:focus { border-color: var(--accent); }
+.dbar-row { display: grid; grid-template-columns: 104px 1fr 38px; align-items: center; gap: 8px; margin-bottom: 7px; }
+.dbar-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-dim); }
+.dbar-track { height: 6px; background: var(--surface); border-radius: 99px; overflow: hidden; }
+.dbar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+.dbar-val { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-align: right; color: var(--text); }
+.cit { padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-dim); }
+.cit:last-child { border-bottom: none; }
+.cit-id { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--accent); margin-right: 6px; }
+.sport-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.sport-link-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 13px 14px; text-decoration: none; transition: border-color 0.14s; }
+.sport-link-card:hover { border-color: var(--accent); text-decoration: none; }
+.sport-link-name { font-family: 'Anton', sans-serif; font-size: 18px; color: var(--text); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; }
+.sport-link-meta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-dim); margin-top: 4px; }
+.foot { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dimmer); }
+.foot a { color: var(--text-dim); }
+</style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav" aria-label="Site navigation">
+      <a class="back-link" href="../">← BACK TO MATCHER</a>
+      <div class="nav-links">
+        <a href="../methodology.html">METHODOLOGY</a>
+        <a href="../about.html">ABOUT</a>
+        <a href="../terms.html">TERMS</a>
+        <a href="../privacy.html">PRIVACY</a>
+      </div>
+    </nav>
+
+    <div class="eyebrow">77 SPORTS · 172 PROFILES · 36 IRELAND STARTER PLAYBOOKS</div>
+    <h1>ALL 77 SPORTS DIRECTORY</h1>
+    <p class="lead">Explore published elite athlete norms, physical demands, peer-reviewed sources, and Irish club entry guides for every sport in BUILTFOR.</p>
+
+    <div class="sec"><h2>Combat grappling (3)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./brazilian-jiu-jitsu.html">
+              <div class="sport-link-name">Brazilian jiu-jitsu</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./judo.html">
+              <div class="sport-link-name">Judo</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./wrestling-freestyle.html">
+              <div class="sport-link-name">Wrestling (freestyle)</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Combat mixed (1)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./mma.html">
+              <div class="sport-link-name">MMA</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Combat striking (5)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./boxing.html">
+              <div class="sport-link-name">Boxing</div>
+              <div class="sport-link-meta">4 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./karate.html">
+              <div class="sport-link-name">Karate</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./kickboxing.html">
+              <div class="sport-link-name">Kickboxing</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./muay-thai.html">
+              <div class="sport-link-name">Muay Thai</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./taekwondo.html">
+              <div class="sport-link-name">Taekwondo</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Endurance individual (4)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./distance-running.html">
+              <div class="sport-link-name">Distance running</div>
+              <div class="sport-link-meta">4 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./mountain-biking.html">
+              <div class="sport-link-name">Mountain Biking</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./road-cycling.html">
+              <div class="sport-link-name">Road cycling</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./swimming.html">
+              <div class="sport-link-name">Swimming</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a></div></div><div class="sec"><h2>Endurance individual / pair (1)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./kayaking.html">
+              <div class="sport-link-name">Kayaking</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a></div></div><div class="sec"><h2>Endurance individual / pursuit (2)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./biathlon.html">
+              <div class="sport-link-name">Biathlon</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./cross-country-skiing.html">
+              <div class="sport-link-name">Cross-country skiing</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Endurance multi (3)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./crossfit.html">
+              <div class="sport-link-name">CrossFit</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./hyrox.html">
+              <div class="sport-link-name">Hyrox</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./triathlon.html">
+              <div class="sport-link-name">Triathlon</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a></div></div><div class="sec"><h2>Endurance team / pair (1)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./rowing.html">
+              <div class="sport-link-name">Rowing</div>
+              <div class="sport-link-meta">4 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a></div></div><div class="sec"><h2>Individual aesthetic (2)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./gymnastics.html">
+              <div class="sport-link-name">Gymnastics</div>
+              <div class="sport-link-meta">1 profile (F)</div>
+            </a>
+            <a class="sport-link-card" href="./gymnastics-artistic.html">
+              <div class="sport-link-name">Gymnastics (Artistic)</div>
+              <div class="sport-link-meta">1 profile (M)</div>
+            </a></div></div><div class="sec"><h2>Individual power-speed (1)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./sprinting-track.html">
+              <div class="sport-link-name">Sprinting (track)</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Individual racquet (6)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./badminton.html">
+              <div class="sport-link-name">Badminton</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./padel.html">
+              <div class="sport-link-name">Padel</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./pickleball.html">
+              <div class="sport-link-name">Pickleball</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./squash.html">
+              <div class="sport-link-name">Squash</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./table-tennis.html">
+              <div class="sport-link-name">Table tennis</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./tennis.html">
+              <div class="sport-link-name">Tennis</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a></div></div><div class="sec"><h2>Individual technical (10)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./archery.html">
+              <div class="sport-link-name">Archery</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./darts.html">
+              <div class="sport-link-name">Darts</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./drone-racing-fpv.html">
+              <div class="sport-link-name">Drone Racing (FPV)</div>
+              <div class="sport-link-meta">1 profile (M)</div>
+            </a>
+            <a class="sport-link-card" href="./equestrian.html">
+              <div class="sport-link-name">Equestrian</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./golf.html">
+              <div class="sport-link-name">Golf</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./horse-racing.html">
+              <div class="sport-link-name">Horse racing</div>
+              <div class="sport-link-meta">3 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./karting.html">
+              <div class="sport-link-name">Karting</div>
+              <div class="sport-link-meta">1 profile (M)</div>
+            </a>
+            <a class="sport-link-card" href="./sailing.html">
+              <div class="sport-link-name">Sailing</div>
+              <div class="sport-link-meta">3 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./sport-climbing.html">
+              <div class="sport-link-name">Sport climbing</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./sport-shooting.html">
+              <div class="sport-link-name">Sport shooting</div>
+              <div class="sport-link-meta">1 profile (M)</div>
+            </a></div></div><div class="sec"><h2>Individual water (1)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./surfing.html">
+              <div class="sport-link-name">Surfing</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a></div></div><div class="sec"><h2>Power-jump individual (3)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./high-jump.html">
+              <div class="sport-link-name">High jump</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./long-jump.html">
+              <div class="sport-link-name">Long jump</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./triple-jump.html">
+              <div class="sport-link-name">Triple jump</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Power-skill individual (2)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./parkour-freerunning.html">
+              <div class="sport-link-name">Parkour / Freerunning</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./pole-vault.html">
+              <div class="sport-link-name">Pole vault</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Power-speed individual (1)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./alpine-skiing.html">
+              <div class="sport-link-name">Alpine skiing</div>
+              <div class="sport-link-meta">4 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Power-throw individual (3)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./discus-throw.html">
+              <div class="sport-link-name">Discus throw</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./javelin.html">
+              <div class="sport-link-name">Javelin</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./shot-put.html">
+              <div class="sport-link-name">Shot put</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Strength individual (5)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./arm-wrestling.html">
+              <div class="sport-link-name">Arm wrestling</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./calisthenics.html">
+              <div class="sport-link-name">Calisthenics</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./olympic-weightlifting.html">
+              <div class="sport-link-name">Olympic weightlifting</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./powerlifting.html">
+              <div class="sport-link-name">Powerlifting</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./strongman.html">
+              <div class="sport-link-name">Strongman</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Team contact ice (1)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./ice-hockey.html">
+              <div class="sport-link-name">Ice hockey</div>
+              <div class="sport-link-meta">3 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Team court (5)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./basketball.html">
+              <div class="sport-link-name">Basketball</div>
+              <div class="sport-link-meta">4 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./futsal.html">
+              <div class="sport-link-name">Futsal</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./netball.html">
+              <div class="sport-link-name">Netball</div>
+              <div class="sport-link-meta">2 profiles (F)</div>
+            </a>
+            <a class="sport-link-card" href="./volleyball.html">
+              <div class="sport-link-name">Volleyball</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./volleyball-beach.html">
+              <div class="sport-link-name">Volleyball (Beach)</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Team court contact (1)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./handball.html">
+              <div class="sport-link-name">Handball</div>
+              <div class="sport-link-meta">5 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Team field (7)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./cricket.html">
+              <div class="sport-link-name">Cricket</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./field-hockey.html">
+              <div class="sport-link-name">Field hockey</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./gaelic-football.html">
+              <div class="sport-link-name">Gaelic football</div>
+              <div class="sport-link-meta">3 profiles (M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./lacrosse.html">
+              <div class="sport-link-name">Lacrosse</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./ladies-gaelic-football.html">
+              <div class="sport-link-name">Ladies Gaelic football</div>
+              <div class="sport-link-meta">1 profile (F) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./soccer-football.html">
+              <div class="sport-link-name">Soccer (football)</div>
+              <div class="sport-link-meta">4 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./ultimate-frisbee.html">
+              <div class="sport-link-name">Ultimate frisbee</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a></div></div><div class="sec"><h2>Team field contact (4)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./american-football.html">
+              <div class="sport-link-name">American football</div>
+              <div class="sport-link-meta">3 profiles (M)</div>
+            </a>
+            <a class="sport-link-card" href="./australian-rules-football.html">
+              <div class="sport-link-name">Australian rules football</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./rugby-sevens.html">
+              <div class="sport-link-name">Rugby sevens</div>
+              <div class="sport-link-meta">2 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./rugby-union.html">
+              <div class="sport-link-name">Rugby union</div>
+              <div class="sport-link-meta">4 profiles (F/M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a></div></div><div class="sec"><h2>Team field stick (2)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./camogie.html">
+              <div class="sport-link-name">Camogie</div>
+              <div class="sport-link-meta">1 profile (F) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a>
+            <a class="sport-link-card" href="./hurling.html">
+              <div class="sport-link-name">Hurling</div>
+              <div class="sport-link-meta">5 profiles (M) · <span style="color:var(--accent);font-weight:700;">IE PLAYBOOK</span></div>
+            </a></div></div><div class="sec"><h2>Team precision (2)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./curling.html">
+              <div class="sport-link-name">Curling</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a>
+            <a class="sport-link-card" href="./lawn-bowls.html">
+              <div class="sport-link-name">Lawn bowls</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a></div></div><div class="sec"><h2>Team water contact (1)</h2><div class="sport-grid">
+            <a class="sport-link-card" href="./water-polo.html">
+              <div class="sport-link-name">Water polo</div>
+              <div class="sport-link-meta">2 profiles (F/M)</div>
+            </a></div></div>
+
+    <footer class="foot">
+      <a href="../">Matcher App</a>
+      <a href="../methodology.html">Methodology</a>
+      <a href="../about.html">About</a>
+      <a href="../terms.html">Terms &amp; Health Disclaimer</a>
+      <a href="../privacy.html">Privacy Notice</a>
+    </footer>
+  </div>
+</body>
+</html>

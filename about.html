@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About BUILTFOR — Who Runs It &amp; Why</title>
+  <meta name="description" content="Who builds BUILTFOR (builtfor.fit), why it exists for adult sports discovery in Ireland, and how our open 136-study anthropometric database is maintained.">
+  <link rel="canonical" href="https://builtfor.fit/about.html">
+  <script>
+  (function(){try{var s=localStorage.getItem('builtfor_theme');document.documentElement.dataset.theme=s==='dark'?'dark':'light';}catch(e){}})();
+  </script>
+  <style>
+@font-face{font-family:'Anton';src:url('./fonts/anton.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Archivo';src:url('./fonts/archivo.woff2') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('./fonts/jetbrains-mono.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root, [data-theme="dark"] {
+      --bg: #0d1117; --surface: #141c24; --text: #f0f4f8; --text-dim: #9ab0c4;
+      --text-dimmer: #6b8094; --accent: #1ee3a4; --border: #243242;
+    }
+    [data-theme="light"] {
+      --bg: #f5f4ef; --surface: #ffffff; --text: #111315; --text-dim: #49545e;
+      --text-dimmer: #68737d; --accent: #0e8a5f; --border: #dedcd4;
+    }
+    html, body {
+      background: var(--bg); color: var(--text); font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 15px; line-height: 1.7; min-height: 100vh;
+    }
+    .container { max-width: 700px; margin: 0 auto; padding: 40px 22px 72px; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 36px; }
+    .back-link { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; letter-spacing: 0.05em; }
+    .back-link:hover { text-decoration: underline; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+    .nav-links a { color: var(--text-dim); text-decoration: none; }
+    .nav-links a:hover { color: var(--accent); }
+    h1 { font-family: 'Anton', sans-serif; font-size: 36px; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 10px; line-height: 1.02; }
+    .lead { font-size: 16px; color: var(--text-dim); margin-bottom: 28px; line-height: 1.6; }
+    .lead strong { color: var(--text); }
+    section { margin-bottom: 28px; }
+    h2 { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    p, li { color: var(--text-dim); font-size: 14.5px; }
+    p strong, li strong { color: var(--text); }
+    p + p { margin-top: 10px; }
+    ul { padding-left: 18px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 14px; padding: 18px 20px; margin: 24px 0; }
+    .cta { display: inline-block; margin-top: 12px; background: var(--accent); color: #0b1116; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; padding: 11px 16px; border-radius: 10px; text-decoration: none; }
+    [data-theme="light"] .cta { color: #ffffff; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .foot { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dimmer); }
+    .foot a { color: var(--text-dim); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav" aria-label="Site navigation">
+      <a class="back-link" href="./">← BACK TO BUILTFOR</a>
+      <div class="nav-links">
+        <a href="./methodology.html">METHODOLOGY</a>
+        <a href="./sports/">77 SPORTS</a>
+        <a href="./terms.html">TERMS</a>
+        <a href="./privacy.html">PRIVACY</a>
+      </div>
+    </nav>
+
+    <h1>About BUILTFOR</h1>
+    <p class="lead"><strong>BUILTFOR</strong> is a free, independent Irish web app that compares your build against 172 elite athlete profiles across 77 sports and connects you straight to local Irish clubs to try something new this week.</p>
+
+    <section>
+      <h2>Who Runs It</h2>
+      <p>BUILTFOR is built and maintained independently in Ireland. It has no venture backing, no paywall, no ads, no tracking cookies, and no affiliate deals with gyms or brands. Every link to an Irish National Governing Body (NGB), club finder, or peer-reviewed paper is included purely because it helps a beginner show up for Day 1.</p>
+    </section>
+
+    <section>
+      <h2>Why It Exists</h2>
+      <p>Most adults get stuck cycling between the same two or three sports they happened to play at school — or give up on sport altogether because the default options never quite clicked. Meanwhile, Ireland has an extraordinary club network across dozens of sports: lightweight rowing, bouldering, padel, camogie, judo, sailing, tag rugby, volleyball, powerlifting, kayaking, squash, and more.</p>
+      <p>Sports science has decades of published anthropometric data showing how body dimensions cluster across different disciplines. Comparing your height, weight, and proportions against those norms won't tell you who will win an Olympic medal — skill, motivation, coaching, and enjoyment matter enormously — but it is a genuinely useful, curiosity-sparking starting point for discovering sports you might never have considered.</p>
+    </section>
+
+    <section>
+      <h2>How We Keep It Honest</h2>
+      <ul>
+        <li><strong>Transparent ranges:</strong> We show the full elite ±1 SD range, separate trainable traits (body fat, lean muscle) from fixed frame traits (height, reach), and flag emerging estimates openly.</li>
+        <li><strong>Audited citations:</strong> Every profile is backed by our <a href="./methodology.html">open methodology &amp; 136-source reference table</a>, with Cochrane-pooled means where multiple studies exist and DXA calibration for skinfold norms.</li>
+        <li><strong>Local-first privacy:</strong> Calculations run directly in your browser. Nothing is stored unless you choose to email yourself a copy.</li>
+      </ul>
+    </section>
+
+    <div class="card">
+      <h2>Explore the Data or Jump Straight In</h2>
+      <p>Browse all 77 sports, inspect every peer-reviewed source in the methodology table, or run your own build in 10 seconds.</p>
+      <a class="cta" href="./">OPEN THE MATCHER →</a>
+    </div>
+
+    <footer class="foot">
+      <a href="./">Matcher App</a>
+      <a href="./methodology.html">Methodology</a>
+      <a href="./sports/">77 Sports Directory</a>
+      <a href="./terms.html">Terms &amp; Health Disclaimer</a>
+      <a href="./privacy.html">Privacy Notice</a>
+    </footer>
+  </div>
+</body>
+</html>

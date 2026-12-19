@@ -1,115 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BUILTFOR — Privacy Notice</title>
+  <meta name="description" content="Privacy Notice for BUILTFOR (builtfor.fit): local-first browser computation, 12-month retention cap, zero tracking cookies, and 16+ age requirement.">
+  <link rel="canonical" href="https://builtfor.fit/privacy.html">
+  <script>
+  (function(){try{var s=localStorage.getItem('builtfor_theme');document.documentElement.dataset.theme=s==='dark'?'dark':'light';}catch(e){}})();
+  </script>
   <style>
 @font-face{font-family:'Anton';src:url('./fonts/anton.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Archivo';src:url('./fonts/archivo.woff2') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('./fonts/jetbrains-mono.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #0d1117;
-      --surface: #141c24;
-      --text: #f0f4f8;
-      --text-dim: #8fa3b8;
-      --text-dimmer: #64778b;
-      --accent: #1ee3a4;
-      --border: #243242;
+    :root, [data-theme="dark"] {
+      --bg: #0d1117; --surface: #141c24; --text: #f0f4f8; --text-dim: #9ab0c4;
+      --text-dimmer: #6b8094; --accent: #1ee3a4; --border: #243242;
+    }
+    [data-theme="light"] {
+      --bg: #f5f4ef; --surface: #ffffff; --text: #111315; --text-dim: #49545e;
+      --text-dimmer: #68737d; --accent: #0e8a5f; --border: #dedcd4;
     }
     html, body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Archivo', system-ui, sans-serif;
-      font-size: 15px;
-      line-height: 1.7;
-      min-height: 100vh;
+      background: var(--bg); color: var(--text); font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 15px; line-height: 1.7; min-height: 100vh;
     }
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 48px 24px 80px;
-    }
-    .back-link {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--accent);
-      text-decoration: none;
-      letter-spacing: 0.05em;
-      margin-bottom: 40px;
-    }
+    .container { max-width: 700px; margin: 0 auto; padding: 40px 22px 72px; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 36px; }
+    .back-link { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; letter-spacing: 0.05em; }
     .back-link:hover { text-decoration: underline; }
-    h1 {
-      font-family: 'Anton', sans-serif;
-      font-size: 28px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .updated {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--text-dimmer);
-      margin-bottom: 40px;
-    }
-    section { margin-bottom: 32px; }
-    h2 {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    p { color: var(--text); font-size: 14px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+    .nav-links a { color: var(--text-dim); text-decoration: none; }
+    .nav-links a:hover { color: var(--accent); }
+    h1 { font-family: 'Anton', sans-serif; font-size: 32px; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 6px; line-height: 1.05; }
+    .updated { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dimmer); margin-bottom: 32px; }
+    section { margin-bottom: 28px; }
+    h2 { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    p, li { color: var(--text-dim); font-size: 14.5px; }
+    p strong, li strong { color: var(--text); }
+    ul { padding-left: 18px; margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 28px; }
+    .foot { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dimmer); }
+    .foot a { color: var(--text-dim); }
   </style>
 </head>
 <body>
   <div class="container">
-    <a class="back-link" href="./">← Back</a>
+    <nav class="nav" aria-label="Site navigation">
+      <a class="back-link" href="./">← BACK TO BUILTFOR</a>
+      <div class="nav-links">
+        <a href="./methodology.html">METHODOLOGY</a>
+        <a href="./sports/">77 SPORTS</a>
+        <a href="./about.html">ABOUT</a>
+        <a href="./terms.html">TERMS</a>
+      </div>
+    </nav>
+
     <h1>BUILTFOR — Privacy Notice</h1>
-    <p class="updated">Last updated: 2 June 2026</p>
+    <p class="updated">Last updated: 19 December 2026</p>
+
+    <div class="box">
+      <p><strong>Short version:</strong> BUILTFOR computes all sport matches locally inside your browser. We set zero advertising or analytics cookies. Your measurements and email address are only sent to a server if you explicitly choose to email yourself your results.</p>
+    </div>
 
     <section>
-      <h2>Who we are</h2>
-      <p>BUILTFOR is operated by an individual based in Ireland. Contact: <a href="mailto:contact@builtfor.fit">contact@builtfor.fit</a>.</p>
+      <h2>1. Who Operates BUILTFOR</h2>
+      <p>BUILTFOR (<strong>builtfor.fit</strong>) is an independent project operated from Ireland. All build matching runs locally inside your browser; no account is required and no personal data is collected unless you opt in to the email form.</p>
     </section>
 
     <section>
-      <h2>What we collect</h2>
-      <p>Your build measurements and matches are computed locally in your browser. Only if you choose to email yourself your blueprint do we store your build profile, top matches, and email address.</p>
+      <h2>2. What Data We Collect</h2>
+      <ul>
+        <li><strong>Local-only browsing (default):</strong> When you explore BUILTFOR without using the email form, your sex, height, weight, build, optional arm span/proportions, and matches stay strictly on your device and are never transmitted to our servers.</li>
+        <li><strong>Optional Email Results form:</strong> Only when you enter your email address, tick the consent box, and click "Send my results" do we collect your email address, a random session ID, your submitted build inputs, and your top 5 matched sports.</li>
+        <li><strong>Shareable URLs:</strong> If you use "Copy Link", your non-identifying build parameters (e.g., sex, height, weight, build) are encoded in the URL you choose to share. We do not log who opens shared links.</li>
+      </ul>
     </section>
 
     <section>
-      <h2>Why</h2>
-      <p>To show and email you your results, and to improve the matching model in aggregate.</p>
+      <h2>3. Cookies &amp; Local Storage</h2>
+      <p>BUILTFOR sets <strong>zero cookies</strong> (no advertising, cross-site, or third-party analytics cookies). We use your browser's <code>localStorage</code> strictly for essential, on-device functionality:</p>
+      <ul>
+        <li><code>builtfor_theme</code> — remembers your Light or Dark mode choice.</li>
+        <li><code>builtfor_v2_state</code> — remembers your last build so "View Last Matches" works when you return.</li>
+        <li><code>builtfor_session</code> — a random local UUID attached only if you submit the optional email form.</li>
+        <li><code>builtfor_email</code> — pre-fills your email input on your own device if you previously requested a report.</li>
+      </ul>
+      <p style="margin-top:8px;">BUILTFOR also registers a Progressive Web App service worker (<code>sw.js</code>) to cache static app assets offline. You can clear all local storage and cached files at any time via your browser settings.</p>
     </section>
 
     <section>
-      <h2>Legal basis</h2>
-      <p>Your consent, which you give by ticking the box on the email form. You can withdraw it at any time by emailing us to request deletion.</p>
+      <h2>4. Purpose &amp; Legal Basis</h2>
+      <p>We process email-form submissions solely to (a) send your requested results email, and (b) review anonymised aggregate distributions to improve the matching model. Our legal basis under GDPR Article 6(1)(a) is your <strong>explicit consent</strong>, which you provide by ticking the consent checkbox before submitting. You may withdraw consent at any time without affecting prior lawful processing.</p>
     </section>
 
     <section>
-      <h2>Storage</h2>
-      <p>Data is stored using Supabase (EU region). We do not sell or share your data with third parties for marketing.</p>
+      <h2>5. Hosting, Sub-Processors &amp; Transfers</h2>
+      <ul>
+        <li><strong>Static site hosting:</strong> GitHub Pages serves the static HTML/CSS/JS files for <code>builtfor.fit</code> (standard server access logs governed by GitHub's privacy statement).</li>
+        <li><strong>Database &amp; email delivery:</strong> Optional email submissions are stored in <strong>Supabase (EU region)</strong> and dispatched via Supabase Edge Functions. We never sell, rent, or share your personal data with third parties for marketing.</li>
+      </ul>
     </section>
 
     <section>
-      <h2>Retention</h2>
-      <p>We keep responses until you ask us to delete them.</p>
+      <h2>6. Retention Period</h2>
+      <p>Email addresses and associated build profiles stored in Supabase are retained for a maximum of <strong>12 months</strong> from the date of submission, after which they are permanently deleted (or fully anonymised so no email address or personal identifier remains). You can also avoid storing any data on our servers altogether by using the local matcher, <strong>Share Card</strong> (PNG), or <strong>Copy Link</strong> features instead of the email form.</p>
     </section>
 
     <section>
-      <h2>Your rights</h2>
-      <p>Under GDPR you can request access to, correction of, or erasure of your data, and you can object to processing. Email <a href="mailto:contact@builtfor.fit">contact@builtfor.fit</a>. You also have the right to complain to the Irish Data Protection Commission (<a href="https://www.dataprotection.ie" target="_blank">dataprotection.ie</a>).</p>
+      <h2>7. Minimum Age (16+)</h2>
+      <p>Under Ireland's Data Protection Act 2018, the digital age of consent is <strong>16 years</strong>. The optional email results feature is intended strictly for users aged 16 and over. If you are under 16, please do not submit your email address or personal data without verifiable consent from a parent or guardian.</p>
     </section>
+
+    <section>
+      <h2>8. Your GDPR Rights</h2>
+      <p>Under the General Data Protection Regulation (GDPR), you have the right to access, rectify, erase, restrict, or port your personal data, and to withdraw consent or object to processing. Note that BUILTFOR does not currently operate an inbound support email inbox; if you prefer zero server-side storage, use the local-only matcher without submitting an email. You also have the right to lodge a complaint with the Irish Data Protection Commission (<a href="https://www.dataprotection.ie" target="_blank" rel="noopener">dataprotection.ie</a>).</p>
+    </section>
+
+    <footer class="foot">
+      <a href="./">Matcher App</a>
+      <a href="./methodology.html">Methodology</a>
+      <a href="./sports/">77 Sports Directory</a>
+      <a href="./about.html">About</a>
+      <a href="./terms.html">Terms &amp; Health Disclaimer</a>
+    </footer>
   </div>
 </body>
 </html>

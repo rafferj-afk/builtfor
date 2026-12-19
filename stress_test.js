@@ -39,6 +39,7 @@ const sandbox = {
   console,
   crypto: { randomUUID: () => 'test-uuid' },
   navigator: { onLine: true },
+  URLSearchParams,
   Promise,
 };
 sandbox.window = sandbox;
@@ -55,6 +56,9 @@ globalThis.__V2__ = {
   BF_METHOD_LABELS,
   rankSportsV2,
   pickWildcard,
+  getTopDistinctSports,
+  buildShareUrl,
+  parseShareQuery,
   getEffectiveMetrics,
   computeWeightModes,
   getSportHooks,
@@ -82,9 +86,9 @@ function check(name, fn) {
 }
 
 console.log('\n=== 1. DATA & PLAYBOOK INTEGRITY CHECKS ===');
-check('171 sport profiles loaded (93 M, 78 F) across 77 sports & SP58 removed', () => {
-  assert.strictEqual(V2.SPORTS_DATA.length, 171);
-  assert.strictEqual(V2.SPORTS_DATA.filter(s => s.sex === 'M').length, 93);
+check('172 sport profiles loaded (94 M, 78 F) across 77 sports & SP58 removed', () => {
+  assert.strictEqual(V2.SPORTS_DATA.length, 172);
+  assert.strictEqual(V2.SPORTS_DATA.filter(s => s.sex === 'M').length, 94);
   assert.strictEqual(V2.SPORTS_DATA.filter(s => s.sex === 'F').length, 78);
   assert.strictEqual(new Set(V2.SPORTS_DATA.map(s => s.sport)).size, 77);
   assert(!V2.SPORTS_DATA.some(s => s.id === 'SP58'), 'Duplicate SP58 still present in SPORTS_DATA');
@@ -92,12 +96,14 @@ check('171 sport profiles loaded (93 M, 78 F) across 77 sports & SP58 removed', 
   assert(!V2.ELITE_COMPARISONS['SP58'], 'Duplicate SP58 still present in ELITE_COMPARISONS');
 });
 
-check('Every profile has REGIONAL_SCORES, ELITE_COMPARISONS, and v3 meta fields', () => {
+check('Every profile has REGIONAL_SCORES, ELITE_COMPARISONS, sources, and v3 meta fields', () => {
   const missReg = V2.SPORTS_DATA.filter(s => !V2.REGIONAL_SCORES[s.id]);
   const missEl  = V2.SPORTS_DATA.filter(s => !V2.ELITE_COMPARISONS[s.id]);
+  const missSrc = V2.SPORTS_DATA.filter(s => !s.sources || !s.sources.trim());
   const badMeta = V2.SPORTS_DATA.filter(s => !s.meta || typeof s.meta.weightClass !== 'boolean' || ![-1, 0, 1].includes(s.meta.wingspanDir) || !s.meta.evidenceTier || !s.meta.bfMethod);
   assert.strictEqual(missReg.length, 0, `Missing regional: ${missReg.map(s => s.id).join(', ')}`);
   assert.strictEqual(missEl.length, 0, `Missing elite: ${missEl.map(s => s.id).join(', ')}`);
+  assert.strictEqual(missSrc.length, 0, `Missing sources: ${missSrc.map(s => s.id).join(', ')}`);
   assert.strictEqual(badMeta.length, 0, `Invalid meta: ${badMeta.map(s => s.id).join(', ')}`);
 });
 
@@ -108,8 +114,8 @@ check('No legacy contact="Low" or SP02F "NBA mean" defects', () => {
   assert(!sp02f.position.includes('NBA mean'), `SP02F still says: ${sp02f.position}`);
 });
 
-check('All cited S-codes exist in SOURCES_MAP (130 verified sources, valid URLs)', () => {
-  assert.strictEqual(Object.keys(V2.SOURCES_MAP).length, 130);
+check('All cited S-codes exist in SOURCES_MAP (136 verified sources, valid URLs)', () => {
+  assert.strictEqual(Object.keys(V2.SOURCES_MAP).length, 136);
   for (const [k, v] of Object.entries(V2.SOURCES_MAP)) {
     if (v.url) assert(/^https?:\/\//.test(v.url), `Invalid URL on ${k}: ${v.url}`);
   }
@@ -330,6 +336,37 @@ check('All 14 new Irish profiles exist and surface strongly for matching Irish b
 
   const fGk = V2.rankSportsV2({ sex: 'F', height: 172, weight: 65, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
   assert(fGk.find(r => r.sport.id === 'SP01Fb').score >= 90, `SP01Fb Female GK score too low`);
+
+  const mSevens = V2.rankSportsV2({ sex: 'M', height: 183, weight: 90, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  assert(mSevens.find(r => r.sport.id === 'SP77').score >= 90, `SP77 Male Rugby Sevens score too low`);
+});
+
+check('Phase 5: Shareable URL round-trip, Top-5 email sport deduplication, clean notes, and static SEO/trust pages exist', () => {
+  const u = { sex: 'F', height: 169, weight: 68, build: 'lean', weightMode: 'leaner', wingspan: 'longer', hook: 'social' };
+  const url = V2.buildShareUrl(u);
+  const parsed = V2.parseShareQuery(url.slice(url.indexOf('?')));
+  assert.deepStrictEqual({ ...parsed }, u);
+
+  const ranked = V2.rankSportsV2({ sex: 'M', height: 182, weight: 82, build: 'lean', weightMode: 'current', hook: 'all', region: 'ie_uk' });
+  const top5 = V2.getTopDistinctSports(ranked, 5);
+  assert.strictEqual(top5.length, 5);
+  assert.strictEqual(new Set(top5.map(r => r.sport.sport)).size, 5, 'Duplicate sport leaked into Top 5');
+
+  const staleNotes = V2.SPORTS_DATA.filter(s => /placeholder|v0\.3|\bcullen\b/i.test(s.notes || ''));
+  assert.strictEqual(staleNotes.length, 0, `Stale draft notes found: ${staleNotes.map(s => s.id).join(', ')}`);
+
+  for (const rel of ['methodology.html', 'about.html', 'terms.html', 'privacy.html', 'robots.txt', 'sitemap.xml', 'sports/index.html', 'sports/rugby-sevens.html', 'sports/hurling.html']) {
+    assert(fs.existsSync(__dirname + '/' + rel), `Missing Phase 5 static asset: ${rel}`);
+  }
+  const methHtml = fs.readFileSync(__dirname + '/methodology.html', 'utf8');
+  assert(!methHtml.includes('Literature synthesis'), 'methodology.html still has un-cited fallback row');
+  for (const rel of ['index.html', 'about.html', 'terms.html', 'privacy.html', 'methodology.html']) {
+    const txt = fs.readFileSync(__dirname + '/' + rel, 'utf8');
+    assert(!/Joe Rafferty/i.test(txt), `Personal name still present in ${rel}`);
+    assert(!/contact@builtfor\.fit/i.test(txt), `Dead contact email still present in ${rel}`);
+  }
+  const sportPages = fs.readdirSync(__dirname + '/sports').filter(f => f.endsWith('.html') && f !== 'index.html');
+  assert.strictEqual(sportPages.length, 77, `Expected 77 per-sport pages, got ${sportPages.length}`);
 });
 
 console.log('\n=== 3. PERSONA SPOT-CHECK (IRELAND EDITION) ===');

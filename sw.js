@@ -1,7 +1,7 @@
-const CACHE = 'builtfor-v5';
+const CACHE = 'builtfor-v6';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
-  './privacy.html', './vendor/html2canvas.min.js',
+  './vendor/html2canvas.min.js',
   './fonts/anton.woff2', './fonts/archivo.woff2', './fonts/jetbrains-mono.woff2',
   './icons/icon-192.png', './icons/icon-512.png'
 ];
@@ -29,11 +29,11 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Network-first for HTML navigations so deploys reach returning users immediately
+  // Network-first (bypassing stale HTTP cache) for HTML navigations so deploys reach returning users immediately
   const isHtml = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
   if (isHtml) {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req, { cache: 'no-cache' }).then(res => {
         if (res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put(req, copy));
